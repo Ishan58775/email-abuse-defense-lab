@@ -62,16 +62,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(400, {"error": "invalid JSON"})
             return
 
+        if not all(isinstance(payload.get(key), str) for key in ("from", "to", "subject", "body")):
+            self.send_json(400, {"error": "from, to, subject, and body must be strings"})
+            return
+
         source = self.client_address[0]
         if not allow_send(source):
             self.send_json(429, {
                 "error": "rate limit exceeded",
                 "retry_after_seconds": WINDOW_SECONDS,
             })
-            return
-
-        if not all(isinstance(payload.get(key), str) for key in ("from", "to", "subject", "body")):
-            self.send_json(400, {"error": "from, to, subject, and body must be strings"})
             return
 
         self.send_json(202, {
