@@ -66,7 +66,7 @@ def main():
         if number < args.requests:
             time.sleep(args.interval)
 
-    print("Results: " + json.dumps(results, sort_keys=True))
+    print("Results: " + json.dumps(results))
 
 
 if __name__ == "__main__":
